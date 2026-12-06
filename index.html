@@ -37,6 +37,7 @@
     }
     .input-row input[type="text"] {
       flex:1;
+      min-width:0;
       padding:.5rem;
       font-size:1.05rem;
       border-radius:6px;
@@ -56,19 +57,18 @@
     }
     .hint-row {
       display:flex;
-      gap:.5rem;
-      margin-bottom:.5rem;
-      flex-wrap:wrap;
+      gap:.35rem;
+    }
+    .hint-row .btn {
+      flex:1;
+      min-width:0;
+      padding-inline:.25rem;
     }
     .hints {
       font-size:.95rem;
       color:#444;
-      min-height:1.2em;
     }
-    .result {
-      margin-top:.4rem;
-      font-weight:bold;
-    }
+    .result { font-weight:bold; }
     .result.ok {
       color:#1a7f1a;
     }
@@ -103,11 +103,6 @@
     .target-word {
       font-weight:700;
       font-size:1.1rem;
-    }
-    .answer-meta {
-      font-size:.9rem;
-      color:#555;
-      margin-bottom:.3rem;
     }
 
     @media (max-width: 600px) {
@@ -775,24 +770,20 @@
       q.textContent = item.masked; // ⬜︎で穴埋めされた文
       card.appendChild(q);
 
-      // ヒント表示エリア
-      const hintRow = document.createElement("div");
-      hintRow.className = "hint-row";
-      const hintFirstBtn = document.createElement("button");
-      hintFirstBtn.className = "btn";
-      hintFirstBtn.textContent = "先頭ヒント";
-      const hintLastBtn = document.createElement("button");
-      hintLastBtn.className = "btn";
-      hintLastBtn.textContent = "末尾ヒント";
-      hintRow.appendChild(hintFirstBtn);
-      hintRow.appendChild(hintLastBtn);
-      card.appendChild(hintRow);
+      const feedback = document.createElement("div");
+      feedback.setAttribute("aria-live", "polite");
 
       const hints = document.createElement("div");
       hints.className = "hints";
-      hints.textContent = "";
-      hints.setAttribute("aria-live", "polite");
-      card.appendChild(hints);
+
+      const result = document.createElement("div");
+      result.className = "result";
+
+      const ans = document.createElement("div");
+      ans.className = "answer";
+
+      feedback.append(hints, result, ans);
+      card.appendChild(feedback);
 
       // 入力欄＋答えるボタン
       const inputRow = document.createElement("div");
@@ -809,18 +800,16 @@
       inputRow.appendChild(answerBtn);
       card.appendChild(inputRow);
 
-      const meta = document.createElement("div");
-      meta.className = "answer-meta";
-      meta.textContent = `※ ${expectedLen}文字で入力してね。`;
-      card.appendChild(meta);
-
-      const result = document.createElement("div");
-      result.className = "result";
-      card.appendChild(result);
-
-      const ans = document.createElement("div");
-      ans.className = "answer";
-      card.appendChild(ans);
+      const hintRow = document.createElement("div");
+      hintRow.className = "hint-row";
+      const hintFirstBtn = document.createElement("button");
+      hintFirstBtn.className = "btn";
+      hintFirstBtn.textContent = "先頭ヒント";
+      const hintLastBtn = document.createElement("button");
+      hintLastBtn.className = "btn";
+      hintLastBtn.textContent = "末尾ヒント";
+      hintRow.appendChild(hintFirstBtn);
+      hintRow.appendChild(hintLastBtn);
 
       const meaning = item.meaning || "";
       const meaningBtn = document.createElement("button");
@@ -833,6 +822,7 @@
         };
         hintRow.appendChild(meaningBtn);
       }
+      card.appendChild(hintRow);
 
       let firstHintShown = false;
       let lastHintShown = false;
