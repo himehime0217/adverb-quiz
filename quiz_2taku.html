@@ -11,7 +11,7 @@
       align-items:baseline;
       flex-wrap:wrap;
       gap:.1rem .4rem;
-      margin:.5rem 0 .85rem;
+      margin:.5rem 0 1rem;
       font-size:2rem;
       line-height:1.25;
     }
@@ -19,14 +19,14 @@
     #stats { margin-bottom:.35rem; font-size:.9rem; font-weight:bold; }
     #stats:empty { display:none; }
     #qno { margin-bottom:.5rem; font-weight:bold; }
-    #questionTitle { margin-bottom:.5rem; font-size:.95rem; font-weight:bold; }
-    .card { border:1px solid #ccc; border-radius:10px; padding:.8rem; }
+    #questionTitle { margin-bottom:.75rem; font-size:.95rem; font-weight:bold; }
+    .card { border:1px solid #ccc; border-radius:10px; padding:1.05rem; }
     .btn {
       display:block;
       width:100%;
-      min-height:2.75rem;
-      margin:.45rem 0 0;
-      padding:.55rem .65rem;
+      min-height:3.25rem;
+      margin:.75rem 0 0;
+      padding:.8rem .8rem;
       border-radius:10px;
       border:1px solid #555;
       background:#f5f5f5;
@@ -41,18 +41,18 @@
     .btn.chosen-ok { background:#ccffcc; border-color:#2a8a2a; }
     .btn.chosen-ng { background:#ffdddd; border-color:#c0392b; }
     .example-label { font-size:.9rem; color:#555; }
-    .example { margin-top:.2rem; color:#222; font-size:1.65rem; font-weight:600; line-height:1.5; overflow-wrap:anywhere; }
+    .example { margin-top:.2rem; color:#222; font-size:1.65rem; font-weight:600; line-height:1.6; overflow-wrap:anywhere; }
     .example rt { font-size:.58em; font-weight:500; }
     .tip { margin-top:.4rem; color:#444; display:none; font-size:.92rem; font-weight:600; }
     .result { margin-top:.4rem; font-weight:bold; }
     .result.ok { color:#1a7f1a; }
     .result.ng { color:#c0392b; }
-    #nav { margin-top:.6rem; display:flex; gap:.5rem; }
-    #nav button { flex:1; padding:.5rem; border-radius:8px; border:1px solid #555; background:#f0f0f0; cursor:pointer; }
+    #nav { margin-top:.85rem; display:flex; gap:.5rem; }
+    #nav button { flex:1; min-height:2.75rem; padding:.55rem; border-radius:8px; border:1px solid #555; background:#f0f0f0; cursor:pointer; }
     #nav button:disabled { opacity:0.5; cursor:default; }
   
     @media (max-width: 600px) {
-      body { margin:0; padding:.85rem; -webkit-text-size-adjust:100%; }
+      body { margin:0; padding:1rem; -webkit-text-size-adjust:100%; }
       .example { font-size:1.5rem; }
     }
 
