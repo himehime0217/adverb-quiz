@@ -22,15 +22,17 @@
       padding:1rem;
       margin-bottom:1rem;
     }
+    .masked,
+    .input-row input[type="text"] { font-size:1.65rem; }
     .masked {
       font-weight:600;
-      font-size:1.65rem;
       line-height:1.55;
       overflow-wrap:anywhere;
       margin-bottom:.5rem;
     }
     .input-row {
       display:flex;
+      align-items:center;
       gap:.5rem;
       margin-top:.5rem;
       margin-bottom:.5rem;
@@ -39,7 +41,6 @@
       flex:1;
       min-width:0;
       padding:.5rem;
-      font-size:1.05rem;
       border-radius:6px;
       border:1px solid #888;
     }
@@ -62,7 +63,9 @@
     .hint-row .btn {
       flex:1;
       min-width:0;
-      padding-inline:.25rem;
+      min-height:2.5rem;
+      padding:.25rem;
+      font-size:.875rem;
     }
     .hints {
       font-size:.95rem;
@@ -106,8 +109,8 @@
     }
 
     @media (max-width: 600px) {
-      .masked { font-size:1.5rem; }
-      .input-row input[type="text"] { font-size:1.1rem; }
+      .masked,
+      .input-row input[type="text"] { font-size:1.5rem; }
       .btn { font-size:1.05rem; }
     }
   </style>
@@ -804,10 +807,10 @@
       hintRow.className = "hint-row";
       const hintFirstBtn = document.createElement("button");
       hintFirstBtn.className = "btn";
-      hintFirstBtn.textContent = "先頭ヒント";
+      hintFirstBtn.textContent = "最初の字";
       const hintLastBtn = document.createElement("button");
       hintLastBtn.className = "btn";
-      hintLastBtn.textContent = "末尾ヒント";
+      hintLastBtn.textContent = "最後の字";
       hintRow.appendChild(hintFirstBtn);
       hintRow.appendChild(hintLastBtn);
 
